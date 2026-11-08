@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.0.8
+* Emergency fix to README.md containing wrong info about GeoRotation
+
 ## v0.0.6
 * Now the mod checks every Custom/LGTunerAdvanced folder for json files that match.
 
