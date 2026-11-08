@@ -95,7 +95,7 @@ General format:
         "z": 1
       },
       // rotation of tile
-      "Rotation": 90,
+      "Rotation": "Right", // possible values: "Forwards", "Right", "Backwards", "Left"
       // geomorph intended to be used
       "Geomorph": "Assets/AssetPrefabs/Complex/Mining/Geomorphs/Storage/geo_64x64_mining_storage_HA_06.prefab",
       // altitude at which the geomorph must spawn. 0 is "Mid"
