@@ -74,12 +74,16 @@ internal class LoadLevelGenerationData
             };
         }
 
-        var liveEdit = LiveEdit.CreateListener(filePath, "*.*", true);
-        liveEdit.FileChanged += LiveEditFileChanged;
-        liveEdit.StartListen();
+        var sfsw = SafeFileSystemWatcher.Create(filePath, [ "*.*" ], true);
+        sfsw.RetryOnLocked = false;
+        sfsw.OnRenamed += LiveEditFileChanged;
+        sfsw.OnChanged += LiveEditFileChanged;
+        sfsw.OnCreated += LiveEditFileChanged;
+        sfsw.OnDeleted += LiveEditFileChanged;
+        sfsw.Listening = true;
     }
 
-    private static void LiveEditFileChanged(LiveEditEventArgs e)
+    private static void LiveEditFileChanged(FileEventArgs e)
     {
         var path = e.FullPath;
         if (!path.Contains("LGTunerAdvanced")) { return; }
@@ -88,7 +92,7 @@ internal class LoadLevelGenerationData
 
         try
         {
-            string text = File.ReadAllText(path);
+            string text = e.ReadContent();
             LevelGenerationOverride level = JsonSerializer.Deserialize<LevelGenerationOverride>(text, _jsonOptions);
             levelGenerationOverrides[level.LevelLayoutID] = level;
 
