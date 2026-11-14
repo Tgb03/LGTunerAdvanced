@@ -22,7 +22,10 @@ internal class LoadLevelGenerationData
         IncludeFields = true,
         ReadCommentHandling = JsonCommentHandling.Skip,
         AllowTrailingCommas = true,
-        Converters = { new JsonStringEnumConverter() }
+        Converters = { 
+            new GeoRotationConverter(),
+            new JsonStringEnumConverter(),
+        }
     };
 
     private static LevelGenerationOverride lastQueried = null;

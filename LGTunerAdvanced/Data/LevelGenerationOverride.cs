@@ -1,14 +1,17 @@
-﻿using System;
-using System.Collections;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using AirNavigation;
+﻿using AirNavigation;
 using Expedition;
 using GameData;
 using LevelGeneration;
 using LevelGeneration.Core;
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
+using System.Text;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using System.Threading.Tasks;
 using UnityEngine;
 
 namespace LGTunerAdvanced.Data;
@@ -71,4 +74,58 @@ internal enum GeoRotation
     Right,
     Backwards,
     Left,
+}
+
+internal class GeoRotationConverter : JsonConverter<GeoRotation>
+{
+    public override GeoRotation Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
+    {
+        switch (reader.TokenType)
+        {
+            case JsonTokenType.String:
+                return FromString(reader.GetString());
+
+            case JsonTokenType.Number:
+                return FromDegrees(reader.GetDouble());
+
+            default:
+                throw new JsonException(
+                    $"Unexpected token {reader.TokenType} when parsing {nameof(GeoRotation)}.");
+        }
+    }
+
+    public override void Write(Utf8JsonWriter writer, GeoRotation value, JsonSerializerOptions options)
+    {
+        writer.WriteStringValue(value.ToString());
+    }
+
+    private static GeoRotation FromString(string text)
+    {
+        text = text?.Trim();
+
+        if (double.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out double degrees))
+            return FromDegrees(degrees);
+
+        if (Enum.TryParse(text, ignoreCase: true, out GeoRotation result) && Enum.IsDefined(typeof(GeoRotation), result))
+            return result;
+
+        throw new JsonException($"'{text}' is not a valid {nameof(GeoRotation)}.");
+    }
+
+    private static GeoRotation FromDegrees(double degrees)
+    {
+        double normalized = ((degrees % 360) + 360) % 360;
+
+        return normalized switch
+        {
+            0 => GeoRotation.Forwards,
+            1 => GeoRotation.Right,
+            90 => GeoRotation.Right,
+            180 => GeoRotation.Backwards,
+            2 => GeoRotation.Backwards,
+            270 => GeoRotation.Left,
+            3 => GeoRotation.Left,
+            _ => throw new JsonException($"{degrees} is not a valid {nameof(GeoRotation)}; expected a multiple of 90.")
+        };
+    }
 }
