@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.0.0
+* Added setting elevator tile geomorph.
+
 ## v0.0.9
 * Attempted to fix a bug where live edit reloading files throws an error. Fails less often hopefully but can still happen.
 * Fixed unintuitive geomorph rotations. Now rotations accept angles (-270, -180, -90, 0, 90, 180, 270 etc + 1, 2, 3 as enum id) and the geomorph rotation as string.
