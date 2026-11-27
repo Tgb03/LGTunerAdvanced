@@ -12,7 +12,7 @@ using UnityEngine;
 using XXHashing;
 
 namespace LGTunerAdvanced.Patches;
-
+/*
 [HarmonyPatch(typeof(LG_SetupFloor), nameof(LG_SetupFloor.Build))]
 internal class SetupFloor
 {
@@ -26,7 +26,7 @@ internal class SetupFloor
             return true;
         }
 
-        if (!levelOverride.TryGrabGeoAtPos(new LG_GridPosition(20, 20), out GeoOverride geoOverride))
+        if (!levelOverride.TryGrabGeoAtPos(new LG_GridPosition(0, 0), __instance.m_floor.m_dimensions[0], out GeoOverride geoOverride))
         {
             Plugin.L.LogWarning("Could not override Elevator Geomorph because entry does not contain geoOverride for (0, 0)");
             return true;
@@ -64,3 +64,4 @@ internal class SetupFloor
         return new XXHashSequence(setup.m_rnd.Seed.SubSeed(x));
     }
 }
+*/

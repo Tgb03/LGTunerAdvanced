@@ -54,8 +54,12 @@ internal class LG_AreaExpanderRender: MonoBehaviour
         }
 
         LG_GridPosition gPos = geomorph.m_tile.m_shape.m_gridPosition;
+        Vector2Int gridCenter = new Vector2Int(
+            area.m_zone.Dimension.Grid.m_sizeX / 2,
+            area.m_zone.Dimension.Grid.m_sizeZ / 2
+            );
         Fig.DrawText(
-                $"Position: ({gPos.x - 20}, {gPos.z - 20})\nInternalAreaID: {area_id_in_geo}", 
+                $"Position: ({gPos.x - gridCenter.x}, {gPos.z - gridCenter.y})\nInternalAreaID: {area_id_in_geo}", 
                 area.transform.position,
                 Quaternion.LookRotation(agent.transform.position - area.transform.position) * Quaternion.Euler(0f, 180f, 0f),
                 new Vector3(1f, 1f, 1f),

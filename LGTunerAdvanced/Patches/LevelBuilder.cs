@@ -31,7 +31,7 @@ internal static class Inject_BuildGeomorph
 
         if (tile == null) {
             Plugin.L.LogError("PlaceRoot failed because tile variable is null");
-            return; 
+            return;
         }
         if (tile.m_shape == null) {
             Plugin.L.LogError("PlaceRoot failed because tile.m_shape variable is null");
@@ -97,12 +97,15 @@ internal static class Inject_BuildGeomorph
     private static void Post_GetTilePosition(LG_Tile tile, LG_Floor floor, int dimensionIndex, ref Vector3 __result)
     {
         if (floor.allZones.Count == 0 || tile == null || tile.m_shape == null) { return; }
+        if (!floor.GetDimension((eDimensionIndex)dimensionIndex, out Dimension dimension)) return; 
         if (!LoadLevelGenerationData.TryGrabLastQueried(out LevelGenerationOverride levelOverride)) return;
-        if (!levelOverride.TryGrabGeoAtPos(tile.m_shape.m_gridPosition, out GeoOverride geoOverride)) return;
+
+        if (!levelOverride.TryGrabGeoAtPos(tile.GetGridCenterPosition(), dimension, out GeoOverride geoOverride)) return;
 
         uint complexResourceDatablockID = RundownManager.ActiveExpedition.Expedition.ComplexResourceData;
         ComplexResourceSetDataBlock complexResource = ComplexResourceSetDataBlock.GetBlock(complexResourceDatablockID);
-        Vector3 position = new Vector3(__result.x, geoOverride.Altitude * complexResource.LevelGenConfig.AltitudeOffset, __result.z);
+        Vector3 altitudeOffset = dimension.Grid.GetPosition(dimension.Grid.GetCell(tile.m_shape.m_gridPosition));
+        Vector3 position = new Vector3(__result.x, altitudeOffset.y + geoOverride.Altitude * complexResource.LevelGenConfig.AltitudeOffset, __result.z);
         __result = position;
     }
 }

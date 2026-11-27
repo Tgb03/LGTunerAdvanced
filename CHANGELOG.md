@@ -1,7 +1,8 @@
 # Changelog
 
-## v1.0.0
-* Added setting elevator tile geomorph.
+## v0.0.10
+* Fixed bug with dimension geomorphs spawning in the "Reality" dimension
+* Fixed bug with dimension geomorphs using offcentered positions (mainly from -15, -15 instead of 0, 0)
 
 ## v0.0.9
 * Attempted to fix a bug where live edit reloading files throws an error. Fails less often hopefully but can still happen.

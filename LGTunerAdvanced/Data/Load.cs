@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 using GTFO.API.Utilities;
 using LevelGeneration;
 using LevelGeneration.Core;
+using UnityEngine;
 
 namespace LGTunerAdvanced.Data;
 
@@ -156,13 +157,20 @@ internal class LoadLevelGenerationData
     public static bool TryGrabGeoOverride(LG_Zone zone, LG_GridPosition position, out GeoOverride? geoOverride)
     {
         uint LevelLayoutID = GetLayoutID(zone);
+        Vector2Int gridCenter = new Vector2Int(
+            zone.Dimension.Grid.m_sizeX / 2,
+            zone.Dimension.Grid.m_sizeZ / 2
+            );
+
+        position.x -= gridCenter.x;
+        position.z -= gridCenter.y;
 
         if (levelGenerationOverrides.TryGetValue(LevelLayoutID, out LevelGenerationOverride? levelGenerationOverride))
         {
             foreach (var attempt in levelGenerationOverride.GeoOverrides)
             {
                 // Plugin.L.LogMessage($"Attempting to get: {position.x - 20} {position.z - 20} vs {attempt.Position.x} {attempt.Position.z}");
-                if (attempt.Position.x == position.x - 20 && attempt.Position.z == position.z - 20)
+                if (attempt.Position.x == position.x && attempt.Position.z == position.z)
                 {
                     geoOverride = attempt;
                     lastQueried = levelGenerationOverride;

@@ -24,11 +24,20 @@ internal class LevelGenerationOverride
     public List<GeoOverride> GeoOverrides = [];
     public List<Complex> ExtraComplexResourceToLoad = [];
 
-    public bool TryGrabGeoAtPos(LG_GridPosition position, out GeoOverride result)
+    public bool TryGrabGeoAtPos(LG_GridPosition position, Dimension dimension, out GeoOverride result)
+    {
+        Vector2Int gridCenter = new Vector2Int(
+            dimension.Grid.m_sizeX / 2,
+            dimension.Grid.m_sizeZ / 2
+            );
+        return TryGrabGeoAtPos(position, gridCenter, out result);
+    }
+
+    public bool TryGrabGeoAtPos(LG_GridPosition position, Vector2Int cellGridCenter, out GeoOverride result)
     {
         foreach (var geoOverride in GeoOverrides)
         {
-            if (geoOverride.Position.x == position.x - 20 && geoOverride.Position.z == position.z - 20) {
+            if (geoOverride.Position.x == position.x - cellGridCenter.x && geoOverride.Position.z == position.z - cellGridCenter.y) {
                 result = geoOverride;
                 return true;
             }
