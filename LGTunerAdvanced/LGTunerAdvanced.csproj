@@ -23,4 +23,8 @@
     <PropertyGroup Condition="$(TargetFramework.StartsWith('Framework_Her'))">
         <TargetFramework>net6.0</TargetFramework>
     </PropertyGroup>
+
+	<ItemGroup>
+		<EmbeddedResource Include="Resources/schema.json" />
+	</ItemGroup>
 </Project>
