@@ -38,9 +38,12 @@ internal class LoadLevelGenerationData
 
     public static void ResolveLoading()
     {
+        string gameDataPath = BepInEx.Paths.GameDataPath;
         string rootPath = BepInEx.Paths.PluginPath;
-        string[] directories = Directory.GetDirectories(rootPath, "*", SearchOption.AllDirectories);
-        var matches = directories
+
+        var matches = new[] { gameDataPath, rootPath }
+            .Where(Directory.Exists)
+            .SelectMany(p => Directory.GetDirectories(p, "*", SearchOption.AllDirectories))
             .Where(d => d.Contains(
                 Path.Combine("Custom", "LGTunerAdvanced"),
                 StringComparison.OrdinalIgnoreCase))

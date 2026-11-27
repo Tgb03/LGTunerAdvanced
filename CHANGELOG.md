@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.0.11
+* Fixed bug where JSON files would not be loaded from BepInEx/GameData folder.
+
 ## v0.0.10
 * Fixed bug with dimension geomorphs spawning in the "Reality" dimension
 * Fixed bug with dimension geomorphs using offcentered positions (mainly from -15, -15 instead of 0, 0)
