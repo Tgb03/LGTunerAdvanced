@@ -89,7 +89,7 @@ public static class LG_ZoneJob_CreateExpandFromDataPatch
 
 #nullable enable
             // get previous node:
-            LG_Cell previous_cell = zone.Dimension.Grid.GetCell(GetRealPos(areaOverride.PreviousCellPosition));
+            LG_Cell previous_cell = zone.Dimension.Grid.GetCell(GetRealPos(areaOverride.PreviousCellPosition, zone.Dimension));
             LG_Area previous_area = previous_cell.m_grouping.m_geoRoot.m_areas[areaOverride.PreviousCellInternalAreaID];
 
             if (areaOverride.LG_ExpanderID < 0 || areaOverride.LG_ExpanderID >= previous_area.m_zoneExpanders.Count)
@@ -124,10 +124,10 @@ public static class LG_ZoneJob_CreateExpandFromDataPatch
         return false;
     }
 
-    private static LG_GridPosition GetRealPos(LG_GridPosition position)
+    private static LG_GridPosition GetRealPos(LG_GridPosition position, Dimension dimension)
     {
-        position.x += 20;
-        position.z += 20;
+        position.x += dimension.Grid.m_sizeX / 2;
+        position.z += dimension.Grid.m_sizeZ / 2;
         return position;
     }
 }

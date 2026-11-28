@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.0.12
+* Fixed bug where dimensions could not get their LG_ZoneExpanders overriden.
+
 ## v0.0.11
 * Fixed bug where JSON files would not be loaded from BepInEx/GameData folder.
 
