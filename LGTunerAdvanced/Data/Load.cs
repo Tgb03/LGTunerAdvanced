@@ -38,7 +38,7 @@ internal class LoadLevelGenerationData
 
     public static void ResolveLoading()
     {
-        string gameDataPath = BepInEx.Paths.GameDataPath;
+        string gameDataPath = Path.Combine(BepInEx.Paths.BepInExRootPath, "GameData");
         string rootPath = BepInEx.Paths.PluginPath;
 
         var matches = new[] { gameDataPath, rootPath }
