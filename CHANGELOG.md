@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.1.0
+* Added PlugCaps being overriden properly. Most of the credit goes to Hirnuoko's LGTuner.
+
 ## v0.0.13
 * Fixed bug where JSON files would not be loaded from BepInEx/GameData folder, but rather would be loaded from Steam GameData folder.
 * Made the LG_Plug (plugs between geos) overrides more intuitive as now they use plugTo and plugFrom.
